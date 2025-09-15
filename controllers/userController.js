@@ -29,7 +29,7 @@ exports.register = async (req,res)=>{
             phoneNumber
         })
 
-        //await user.save()
+        await user.save()
 
         res.status(201).json({
             message:"user created ",
@@ -42,6 +42,31 @@ exports.register = async (req,res)=>{
         res.status(500).json({
             message:"internal server error",
             error:error.message
+        })
+    }
+};
+
+// get one
+
+exports.getOne = async (req, res)=>{
+    try {
+        const {id} = req.params;
+    const user = await userModel.findById(id);
+    if (!user){
+       return res.status(404).json({
+            message: `user with id ${id} not found`
+        })
+
+    }
+    res.status(200).json({
+        message: `user with id ${id} found`,
+        data: user
+
+    })
+    } catch (error) {
+        res.status(500).json({
+            message: `internal server error`,
+            error: error.message
         })
     }
 }

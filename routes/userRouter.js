@@ -1,8 +1,9 @@
 const express = require('express')
 const router = express.Router()
-const { register } = require('../controllers/userController')
+const { register, getOne } = require('../controllers/userController')
 const uploads = require('../middleware/multer')
 
 router.post('/register',uploads.single('profilePicture'),register)
+router.get('/user/:id', getOne)
 
 module.exports = router
