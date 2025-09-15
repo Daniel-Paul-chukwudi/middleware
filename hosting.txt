@@ -1,0 +1,4 @@
+hosting sites render vercel
+
+npm i CORS
+require('cors')
