@@ -2,3 +2,6 @@ hosting sites render vercel
 
 npm i CORS
 require('cors')
+
+upload pic 
+send to cloudinary

@@ -4,12 +4,14 @@ const PORT = process.env.PORT
 const mongoose = require('mongoose')
 const db = process.env.DB_URI
 const userRouter =require ('./routes/userRouter')
+const productRouter =require ('./routes/productRouter')
 const cors = require('cors')
 
 const app = express()
 
 app.use(express.json())
 app.use(userRouter)
+app.use(productRouter)
 
 app.use(cors())
 
