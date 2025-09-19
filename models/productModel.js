@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
 
 
-const userSchema = new mongoose.Schema({
+const productSchema = new mongoose.Schema({
     productImages:[{
         imageUrl:{
             type:String,
@@ -19,3 +19,7 @@ const userSchema = new mongoose.Schema({
         unique:true
     }
 })
+
+const productModel = mongoose.model('products',productSchema)
+
+module.exports = productModel
