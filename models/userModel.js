@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema({
         type:String,
         required:true,
         trim:true,
-        unique:true,
+        // unique:true,
         lowercase:true
     },
     password:{
@@ -42,7 +42,7 @@ const userSchema = new mongoose.Schema({
     },
     token:{
         type:String,
-        required:true
+        
     }
 },{timestamps:true})
 
