@@ -1,4 +1,5 @@
 const mongoose = require('mongoose')
+const { boolean } = require('webidl-conversions')
 
 
 const userSchema = new mongoose.Schema({
@@ -11,7 +12,7 @@ const userSchema = new mongoose.Schema({
         type:String,
         required:true,
         trim:true,
-        unique:true,
+        // unique:true,
         lowercase:true
     },
     password:{
@@ -34,6 +35,14 @@ const userSchema = new mongoose.Schema({
         publicId:{
             type:String,
         }
+    },
+    isVerified:{
+        type:Boolean,
+        default:false
+    },
+    token:{
+        type:String,
+        
     }
 },{timestamps:true})
 
